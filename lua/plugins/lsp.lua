@@ -24,10 +24,16 @@ return {
 				map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
 				local client = vim.lsp.get_client_by_id(event.data.client_id)
-				if client and client.name == "pyrefly" and client:supports_method("textDocument/inlayHint", event.buf) then
+				if vim.bo[event.buf].filetype == "python" then
+					map("K", require("config.jaxtyping_hover").hover, "Hover with jaxtyping shapes")
+				end
+				if
+					client
+					and client.name == "pyrefly"
+					and client:supports_method("textDocument/inlayHint", event.buf)
+				then
 					vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
 				end
-
 				if client and client:supports_method("textDocument/documentHighlight", event.buf) then
 					local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 
@@ -65,6 +71,11 @@ return {
 			clangd = clangd.config(),
 			nixd = {}, -- Installed through Nix; formatting is handled by Conform.
 			pyrefly = {
+				init_options = {
+					pyrefly = {
+						typeCheckingMode = "default",
+					},
+				},
 				settings = {
 					python = {
 						analysis = {

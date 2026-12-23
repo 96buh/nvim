@@ -22,8 +22,8 @@ return {
 		})
 
 		vim.g.vimtex_format_enabled = 0
-		vim.g.vimtex_indent_enabled = 0
-		vim.g.vimtex_view_method = "skim"
+		vim.g.vimtex_indent_enabled = 1
+		vim.g.vimtex_view_method = vim.fn.has("macunix") == 1 and "skim" or "zathura"
 		vim.g.vimtex_complete_enable = 1
 		vim.g.vimtex_quickfix_open_on_warning = 0
 		vim.g.vimtex_compiler_method = "latexmk"

@@ -29,6 +29,9 @@ return {
 		end,
 		formatters = {
 			latexindent = {
+				cwd = function(_, ctx)
+					return vim.fs.root(ctx.filename, { "localSettings.yaml" }) or ctx.dirname
+				end,
 				prepend_args = { "-l", "-m" },
 			},
 		},
